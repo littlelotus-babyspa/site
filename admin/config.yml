@@ -77,9 +77,46 @@ collections:
               - { name: nome, label: Nome, widget: string }
               - { name: funcao, label: Função / especialidade, widget: string }
               - { name: texto, label: Apresentação (2 a 3 frases), widget: text, required: false }
+              - name: formacao
+                label: Mini currículo (formação e experiência)
+                label_singular: Linha
+                widget: list
+                required: false
+                hint: Uma linha por formação ou experiência. Apenas informação verdadeira e confirmada.
+                field: { name: item, label: Linha, widget: string }
+              - { name: cedula, label: Cédula profissional (opcional), widget: string, required: false }
               - name: foto
                 label: Fotografia (com autorização)
                 widget: image
                 required: false
                 media_folder: /static/assets/equipa
                 public_folder: /assets/equipa
+      - name: galeria
+        label: Galeria «O nosso espaço»
+        file: content/galeria.json
+        format: json
+        fields:
+          - name: fotos
+            label: Fotografias
+            label_singular: Fotografia
+            widget: list
+            required: false
+            summary: "{{fields.legenda}}"
+            fields:
+              - name: imagem
+                label: Fotografia
+                widget: image
+                media_folder: /static/assets/galeria
+                public_folder: /assets/galeria
+                hint: Só fotografias com autorização das pessoas que aparecem (sobretudo crianças).
+              - { name: legenda, label: Legenda (opcional), widget: string, required: false }
+      - name: definicoes
+        label: Definições do site
+        file: content/definicoes.json
+        format: json
+        fields:
+          - name: marcacoes_url
+            label: Ligação dos pedidos de marcação (Apps Script)
+            widget: string
+            required: false
+            hint: Endereço da implementação «Pedidos do site». Vazio = formulário escondido.
