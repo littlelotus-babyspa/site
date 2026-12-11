@@ -35,7 +35,8 @@ def load_team():
     team = [t for t in team if t.get("nome")]
     if not team and PREVIEW:
         team = [{"nome": "Nome da profissional", "funcao": "Baby spa e massagem infantil",
-                 "texto": "Exemplo: duas ou três frases sobre a formação e a forma de trabalhar.",
+                 "texto": "Exemplo: duas ou três frases sobre a forma de trabalhar.",
+                 "formacao": ["Exemplo: formação principal", "Exemplo: formação complementar"],
                  "exemplo": True},
                 {"nome": "Nome da osteopata", "funcao": "Osteopatia pediátrica e adultos",
                  "texto": "Exemplo: formação, cédula profissional e áreas de trabalho.",
@@ -66,6 +67,21 @@ def load_posts():
         meta["leitura"] = max(1, round(words / 200))
         posts.append(meta)
     return sorted(posts, key=lambda p: p["data"], reverse=True)
+
+def load_json(name, default):
+    f = ROOT / "content" / name
+    try:
+        return json.loads(f.read_text("utf-8")) if f.exists() else default
+    except Exception as e:
+        print("Aviso:", name, e); return default
+
+GALERIA = [g for g in load_json("galeria.json", {}).get("fotos", []) if g.get("imagem")]
+DEF = load_json("definicoes.json", {})
+FORM_URL = str(DEF.get("marcacoes_url") or "").strip()
+SHOW_FORM = bool(FORM_URL) or PREVIEW
+SERVICOS = ["Baby spa", "Osteopatia pediátrica", "Consulta de amamentação", "Danças babysling",
+            "Terapia ocupacional", "Babysitting", "Massagem", "Osteopatia (adultos)",
+            "Depilação a laser", "Voucher de oferta", "Outro / ainda não sei"]
 
 TEAM, POSTS = load_team(), load_posts()
 
@@ -100,6 +116,7 @@ def head(title, desc, url, extra="", og_type="website", image="/assets/sala-baby
 def header(home):
     p = "" if home else "/"
     links = [("Serviços", f"{p}#servicos"), ("Baby spa", f"{p}#baby-spa")]
+    if GALERIA: links.append(("Espaço", f"{p}#espaco"))
     if TEAM: links.append(("Equipa", f"{p}#equipa"))
     links += [("Marcações", f"{p}#marcacoes"), ("Blog", "/blog/"), ("Contactos", f"{p}#contactos")]
     nav = "\n      ".join(f'<a href="{h}">{t}</a>' for t, h in links)
@@ -149,6 +166,9 @@ TEAM_CSS = """<style>
 .person h3{font-size:21px}
 .person .role{color:var(--pet);font-weight:600;font-size:15px;margin:6px 0 12px}
 .person p{color:var(--muted);font-size:15px}
+.person .cv{list-style:none;margin:14px 0 0;padding:14px 0 0;border-top:1px solid var(--mist);font-size:14px;color:var(--ink);display:grid;gap:6px;text-align:left}
+.person .cv li{padding-left:18px;position:relative}.person .cv li::before{content:"";position:absolute;left:2px;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--sky)}
+.person .ced{margin-top:10px;font-size:13px}
 .person .tag{display:inline-block;margin-top:14px;font-size:13px;color:var(--muted);background:#fff;border-radius:99px;padding:4px 12px}
 </style>"""
 
@@ -162,8 +182,13 @@ def team_section():
         ph = (f'<img src="{esc(src)}" alt="{esc(t["nome"])}" loading="lazy">'
               if foto else f'<span aria-hidden="true">{esc(ini)}</span>')
         tag = '<span class="tag">Exemplo — por preencher</span>' if t.get("exemplo") else ""
+        form = t.get("formacao") or []
+        if isinstance(form, str): form = [x.strip() for x in form.split("\n") if x.strip()]
+        form = [x.get("item", "") if isinstance(x, dict) else str(x) for x in form]
+        cv = ("<ul class=\"cv\">" + "".join(f"<li>{esc(x)}</li>" for x in form if x) + "</ul>") if form else ""
+        ced = f'<p class="ced">{esc(t["cedula"])}</p>' if t.get("cedula") else ""
         cards.append(f"""<article class="person"><div class="ph">{ph}</div><h3>{esc(t["nome"])}</h3>
-        <p class="role">{esc(t["funcao"])}</p><p>{esc(t.get("texto",""))}</p>{tag}</article>""")
+        <p class="role">{esc(t["funcao"])}</p><p>{esc(t.get("texto",""))}</p>{cv}{ced}{tag}</article>""")
     return f"""{TEAM_CSS}
 <section class="band team" id="equipa" aria-labelledby="t-team">
   <div class="wrap">
@@ -174,6 +199,93 @@ def team_section():
     </div>
   </div>
 </section>
+"""
+
+GAL_CSS = """<style>
+.gal{background:var(--soft)}
+.gal .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px;margin-top:36px}
+.gal figure{margin:0;background:#fff;border-radius:22px;overflow:hidden}
+.gal img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.gal figcaption{padding:12px 16px;font-size:14px;color:var(--muted)}
+.gal .ph{aspect-ratio:4/3;display:grid;place-items:center;background:var(--mist);color:var(--pet);font-weight:600}
+</style>"""
+
+def galeria_section():
+    fotos = GALERIA
+    if not fotos and not PREVIEW: return ""
+    if fotos:
+        items = "".join(f"""<figure><img src="{esc(g['imagem'])}" alt="{esc(g.get('legenda') or 'Little Lotus')}" loading="lazy">{f'<figcaption>{esc(g["legenda"])}</figcaption>' if g.get('legenda') else ''}</figure>""" for g in fotos)
+    else:
+        items = "".join('<figure><div class="ph">Fotografia (exemplo)</div></figure>' for _ in range(3))
+    return f"""{GAL_CSS}
+<section class="band gal" id="espaco" aria-labelledby="t-gal">
+  <div class="wrap">
+    <h2 id="t-gal">O nosso espaço</h2>
+    <p class="lead" style="margin-top:14px">Um espaço pensado para receber bebés, famílias e adultos com calma e conforto, em Lordelo, Paredes.</p>
+    <div class="grid">{items}</div>
+  </div>
+</section>
+"""
+
+FORM_CSS = """<style>
+.bk{margin-top:44px;background:#fff;border-radius:28px;padding:clamp(22px,3vw,36px);box-shadow:0 0 0 1px var(--mist)}
+.bk h3{font-size:24px}.bk>p{color:var(--muted);margin:8px 0 22px}
+.bk form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}
+.bk .full{grid-column:1/-1}
+.bk label{display:grid;gap:6px;font-weight:600;font-size:15px;color:var(--pet)}
+.bk input,.bk select,.bk textarea{font:inherit;font-size:16px;color:var(--ink);padding:12px 14px;border:1.5px solid var(--mist);border-radius:14px;background:var(--bg);min-height:48px;width:100%}
+.bk textarea{min-height:96px;resize:vertical}
+.bk input:focus,.bk select:focus,.bk textarea:focus{outline:3px solid var(--sky);outline-offset:1px;border-color:var(--pet)}
+.bk .chk{display:flex;gap:12px;align-items:flex-start;font-weight:500;color:var(--muted);font-size:14px}
+.bk .chk input{width:22px;min-height:22px;height:22px;margin-top:2px;flex:none}
+.bk .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.bk .note{font-size:13px;color:var(--muted)}
+.bk .msg{grid-column:1/-1;border-radius:14px;padding:14px 16px;display:none}
+.bk .msg.ok{display:block;background:var(--mist);color:var(--pet)}
+.bk .msg.err{display:block;background:#FDECEC;color:#8A1C1C}
+.bk button{justify-self:start;border:0;cursor:pointer}
+@media(max-width:640px){.bk form{grid-template-columns:1fr}}
+</style>"""
+
+def form_section():
+    if not SHOW_FORM: return ""
+    opts = "".join(f"<option>{esc(x)}</option>" for x in SERVICOS)
+    aviso = "" if FORM_URL else '<p class="note full">Pré-visualização: o envio fica ativo quando a ligação à app de gestão estiver configurada.</p>'
+    return f"""{FORM_CSS}
+<div class="bk" id="pedido">
+  <h3>Pedido de marcação</h3>
+  <p>Indique o serviço e os dias e horas que lhe dão jeito. Respondemos com a proposta de horário e os dados para a caução. A marcação só fica confirmada depois da nossa mensagem.</p>
+  <form id="fpedido" novalidate data-url="{esc(FORM_URL)}">
+    <label>Nome<input name="nome" autocomplete="name" required></label>
+    <label>Telemóvel<input name="telefone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+    <label>E-mail (opcional)<input name="email" type="email" autocomplete="email"></label>
+    <label>Serviço<select name="servico" required><option value="">Escolha…</option>{opts}</select></label>
+    <label class="full">Para quem? (opcional)<input name="para_quem" placeholder="Ex.: bebé com 4 meses, ou para mim"></label>
+    <label class="full">Dias e horas que lhe dão jeito<textarea name="preferencias" required placeholder="Ex.: terças ou quintas de manhã; sábado depois das 15h"></textarea></label>
+    <label class="full">Mensagem (opcional)<textarea name="mensagem"></textarea></label>
+    <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <label class="chk full"><input type="checkbox" name="consentimento" value="sim" required>Autorizo a Little Lotus a usar estes dados apenas para responder a este pedido de marcação.</label>
+    {aviso}
+    <div class="msg full" role="status" aria-live="polite"></div>
+    <button class="btn full" type="submit">Enviar pedido</button>
+  </form>
+</div>
+<script>{{
+const f=document.getElementById('fpedido');
+if(f){{const m=f.querySelector('.msg'),b=f.querySelector('button');
+const say=(t,c)=>{{m.textContent=t;m.className='msg full '+c}};
+f.addEventListener('submit',async e=>{{e.preventDefault();
+  if(!f.checkValidity()){{f.reportValidity();return}}
+  const url=f.dataset.url;
+  if(!url){{say('Pré-visualização: o formulário ainda não está ligado à app. Use o WhatsApp para marcar.','err');return}}
+  b.disabled=true;b.textContent='A enviar…';
+  try{{const d=new URLSearchParams(new FormData(f));d.append('origem',location.href);
+    await fetch(url,{{method:'POST',mode:'no-cors',body:d}});
+    f.reset();say('Obrigada! Recebemos o seu pedido e vamos responder em breve, por WhatsApp ou telefone.','ok');
+  }}catch(err){{say('Não foi possível enviar. Por favor, contacte-nos pelo WhatsApp: 934 296 636.','err')}}
+  finally{{b.disabled=false;b.textContent='Enviar pedido'}}
+}});}}
+}}</script>
 """
 
 CARDS_CSS = """<style>
@@ -208,6 +320,10 @@ def blog_teaser():
 def build_home():
     main = (ROOT / "src" / "home-main.html").read_text("utf-8")
     main = main.replace("<!--TEAM-->", team_section()).replace("<!--BLOG-->", blog_teaser())
+    main = main.replace("<!--GALERIA-->", galeria_section()).replace("<!--FORM-->", form_section())
+    if SHOW_FORM:
+        main = main.replace("Por WhatsApp, telefone ou e-mail, com o serviço e a data que prefere.",
+                            "Por WhatsApp, telefone, e-mail ou pelo pedido de marcação abaixo, com o serviço e os horários que prefere.")
     main = main.replace('src="assets/', 'src="/assets/')
     ld = jsonld({"@context": "https://schema.org", **BUSINESS})
     page = head("Little Lotus · Baby Spa em Lordelo, Paredes",

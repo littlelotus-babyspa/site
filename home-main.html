@@ -1,0 +1,203 @@
+<main id="inicio">
+<style>
+.hero{position:relative;background:linear-gradient(180deg,var(--bg) 0%,var(--soft) 100%);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(40px,6vw,80px)}
+.hero h1{font-size:clamp(36px,5vw,56px);line-height:1.05;margin-bottom:20px}
+.hero .lead{margin-bottom:28px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+.hero .script{font-size:clamp(30px,3.4vw,40px)}
+.scene{position:relative;margin:0;width:100%;max-width:470px;justify-self:center}
+.scene .halo{position:absolute;inset:6% -8% -6% 8%;border-radius:48% 52% 44% 56%/55% 45% 55% 45%;background:var(--mist)}
+.scene img{position:relative;display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:220px 220px 36px 36px;box-shadow:0 24px 48px -24px rgba(22,63,66,.45)}
+.st{position:absolute;fill:var(--star);animation:tw 5s ease-in-out infinite}
+.s1{width:30px;top:4%;left:-6%}.s2{width:20px;bottom:14%;right:-7%;animation-delay:-2s}
+@keyframes tw{0%,100%{transform:scale(1)}50%{transform:scale(.75)}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.scene{max-width:340px;order:2}}
+</style>
+<section class="hero" aria-labelledby="t-hero">
+  <div class="wrap">
+    <div>
+      <h1 id="t-hero">Baby spa e cuidados integrativos em Lordelo, Paredes</h1>
+      <p class="lead">Cuidados para bebés, famílias e adultos, num espaço calmo e acolhedor. Cada sessão é preparada com tempo, atenção e sempre por marcação.</p>
+      <div class="ctas">
+        <a class="btn" href="https://wa.me/351934296636?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20uma%20marca%C3%A7%C3%A3o." target="_blank" rel="noopener">Marcar pelo WhatsApp</a>
+        <a class="btn ghost" href="#servicos">Ver serviços</a>
+      </div>
+      <p class="script">Maternar é a nossa inspiração</p>
+    </div>
+    <figure class="scene">
+      <span class="halo" aria-hidden="true"></span>
+      <img src="assets/sala-baby-spa.jpg" width="900" height="1125" alt="Sala de baby spa da Little Lotus, com a banheira de hidroterapia, paredes em madeira e brinquedos de banho">
+      <svg class="st s1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/></svg>
+      <svg class="st s2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/></svg>
+    </figure>
+  </div>
+</section>
+
+<style>
+.groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:40px}
+.group{background:var(--soft);border-radius:28px;padding:clamp(22px,3vw,36px)}
+.group h3{font-size:22px;margin-bottom:6px}
+.group>p{color:var(--muted);margin-bottom:18px}
+.svc{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.svc li{background:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 1px 0 var(--mist)}
+.svc b{display:block;color:var(--pet);font-size:17px}
+.svc span{font-size:15px;color:var(--muted)}
+@media(max-width:820px){.groups{grid-template-columns:1fr}}
+</style>
+<section class="band" id="servicos" aria-labelledby="t-svc">
+  <div class="wrap">
+    <h2 id="t-svc">Serviços</h2>
+    <p class="lead" style="margin-top:14px">Cuidados pensados para cada fase da vida, do primeiro ano de um bebé ao bem-estar dos adultos que cuidam dele.</p>
+    <div class="groups">
+      <div class="group">
+        <h3>Bebés e famílias</h3>
+        <p>Para pais, bebés e crianças.</p>
+        <ul class="svc">
+          <li><b>Baby spa</b><span>Hidroterapia e massagem infantil, dos 0 aos 18 meses, em sessão privada.</span></li>
+          <li><b>Osteopatia pediátrica</b><span>Consulta de osteopatia para bebés e crianças.</span></li>
+          <li><b>Consulta de amamentação</b><span>Acompanhamento e esclarecimento de dúvidas sobre amamentação.</span></li>
+          <li><b>Danças babysling</b><span>Sessões de dança com o bebé ao colo, em babysling.</span></li>
+          <li><b>Terapia ocupacional</b><span>Para bebés e para toda a família.</span></li>
+          <li><b>Babysitting</b><span>Disponibilidade e condições por contacto.</span></li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>Adultos</h3>
+        <p>Um tempo para quem cuida.</p>
+        <ul class="svc">
+          <li><b>Massagem</b><span>Massagem para adultos, num ambiente calmo e reservado.</span></li>
+          <li><b>Osteopatia adultos</b><span>Consulta de osteopatia para adultos.</span></li>
+          <li><b>Depilação a laser</b><span>Sessões de depilação a laser, por marcação.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.spa{background:var(--pet);color:#fff;border-radius:clamp(28px,5vw,56px) clamp(28px,5vw,56px) 0 0}
+.spa h2,.spa h3{color:#fff}
+.spa .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:start}
+.spa .lead{color:#D8EEEE;margin:16px 0 28px}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.facts li{display:flex;gap:14px;align-items:flex-start}
+.facts svg{flex:none;width:22px;height:22px;margin-top:3px}
+.price{background:#fff;color:var(--ink);border-radius:28px;padding:32px}
+.price .v{font-size:56px;font-weight:700;color:var(--pet);line-height:1;white-space:nowrap}
+.price p{color:var(--muted);margin:10px 0 22px}
+.price .btn{width:100%;justify-content:center}
+.price small{display:block;margin-top:14px;font-size:14px;color:var(--muted)}
+@media(max-width:820px){.spa .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band spa" id="baby-spa" aria-labelledby="t-spa">
+  <div class="wrap">
+    <div>
+      <h2 id="t-spa">A experiência baby spa</h2>
+      <p class="lead">Uma sessão privada, orientada por um técnico especializado, em que os pais acompanham cada momento do bebé.</p>
+      <ul class="facts">
+        <li><svg viewBox="0 0 24 24"><path fill="#F3C04F" d="M12 1l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/></svg><span><b>Flutuação e hidroterapia</b> em banheira adaptada, com relaxamento e estimulação.</span></li>
+        <li><svg viewBox="0 0 24 24"><path fill="#F3C04F" d="M12 1l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/></svg><span><b>Massagem infantil certificada</b>, adaptada às necessidades do bebé.</span></li>
+        <li><svg viewBox="0 0 24 24"><path fill="#F3C04F" d="M12 1l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/></svg><span><b>Dos 0 aos 18 meses</b>, com duração aproximada de 1 hora.</span></li>
+        <li><svg viewBox="0 0 24 24"><path fill="#F3C04F" d="M12 1l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/></svg><span><b>Até 4 adultos</b> na sala para acompanhar a sessão.</span></li>
+      </ul>
+    </div>
+    <aside class="price" aria-label="Preço do baby spa">
+      <h3 style="color:var(--pet)">Sessão de baby spa</h3>
+      <div class="v" style="margin-top:12px">55 €</div>
+      <p>Sempre com agendamento prévio.</p>
+      <a class="btn" href="https://wa.me/351934296636?text=Ol%C3%A1!%20Gostaria%20de%20marcar%20uma%20sess%C3%A3o%20de%20baby%20spa." target="_blank" rel="noopener">Marcar baby spa</a>
+      <small>Também disponível como voucher de oferta, em formato físico ou digital.</small>
+    </aside>
+  </div>
+</section>
+
+<style>
+.gift{background:var(--pet)}
+.gift .card{background:var(--mist);border-radius:0 0 clamp(28px,5vw,56px) clamp(28px,5vw,56px);padding:clamp(36px,5vw,64px) max(5vw,18px)}
+.gift .in{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+.gift .in>div{max-width:640px}
+.gift h2{font-size:clamp(26px,3vw,34px);margin-bottom:10px}
+</style>
+<section class="gift" aria-labelledby="t-gift">
+  <div class="card"><div class="in">
+    <div>
+      <h2 id="t-gift">Vouchers de oferta</h2>
+      <p>Uma forma de oferecer tempo e cuidado a uma família, para o nascimento de um bebé ou um momento especial. Disponíveis em formato físico e digital.</p>
+    </div>
+    <a class="btn" href="https://wa.me/351934296636?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20vouchers." target="_blank" rel="noopener">Pedir um voucher</a>
+  </div></div>
+</section>
+
+<!--GALERIA-->
+<!--TEAM-->
+<style>
+.steps{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding-top:64px}
+.steps li::before{content:counter(s);position:absolute;top:0;left:0;width:48px;height:48px;border-radius:50%;background:var(--mist);color:var(--pet);font-weight:700;font-size:20px;display:grid;place-items:center}
+.steps b{display:block;color:var(--pet);font-size:18px;margin-bottom:6px}
+.steps span{color:var(--muted);font-size:16px}
+.terms{margin-top:44px;background:var(--soft);border-radius:24px;padding:24px 28px}
+.terms summary{cursor:pointer;font-weight:700;color:var(--pet);min-height:44px;display:flex;align-items:center}
+.terms ul{margin:12px 0 0;padding-left:20px;color:var(--muted);display:grid;gap:8px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="band" id="marcacoes" aria-labelledby="t-mark">
+  <div class="wrap">
+    <h2 id="t-mark">Como marcar</h2>
+    <p class="lead" style="margin-top:14px">Todos os serviços funcionam por marcação, para que cada sessão tenha o tempo e a atenção que merece.</p>
+    <ol class="steps">
+      <li><b>Contacte-nos</b><span>Por WhatsApp, telefone ou e-mail, com o serviço e a data que prefere.</span></li>
+      <li><b>Reserve com caução</b><span>A marcação fica reservada com o pagamento de 50% do valor da sessão, por MB Way ou transferência bancária.</span></li>
+      <li><b>Receba a confirmação</b><span>A marcação só é válida depois da nossa mensagem de confirmação.</span></li>
+      <li><b>Lembrete 48 horas antes</b><span>Enviamos um aviso de confirmação dois dias antes da sessão.</span></li>
+    </ol>
+    <details class="terms">
+      <summary>Remarcações, atrasos e cancelamentos</summary>
+      <ul>
+        <li>Pedidos de remarcação feitos com pelo menos 48 horas de antecedência mantêm a caução para a nova data.</li>
+        <li>Cancelamentos com menos de 48 horas sem justificação médica, faltas ou atrasos superiores a 15 minutos implicam a perda da caução (ou o desconto total do voucher).</li>
+        <li>Situações excecionais são avaliadas caso a caso.</li>
+        <li>Se precisar de fatura com NIF, indique-o no momento da compra.</li>
+      </ul>
+    </details>
+<!--FORM-->
+  </div>
+</section>
+
+<!--BLOG-->
+<style>
+.contact{background:var(--soft)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.clist{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:18px}
+.clist li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center}
+.clist .ic{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.clist .ic svg{width:20px;height:20px;fill:none;stroke:var(--pet);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.clist small{display:block;color:var(--muted);font-size:14px}
+.clist a,.clist strong{font-weight:700;text-decoration:none;color:var(--pet);overflow-wrap:anywhere}
+.mapcard{background:#fff;border-radius:28px;padding:clamp(24px,3vw,40px);text-align:center}
+.mapcard .sign{width:100%;height:auto;border-radius:20px;margin:0 auto 18px;display:block}
+.mapcard p{color:var(--muted);margin-bottom:20px}
+@media(max-width:820px){.contact .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band contact" id="contactos" aria-labelledby="t-con">
+  <div class="wrap">
+    <div>
+      <h2 id="t-con">Contactos</h2>
+      <p class="lead" style="margin-top:14px">Atendimento por marcação. Fale connosco para saber disponibilidade e escolher o melhor momento.</p>
+      <ul class="clist">
+        <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><div><small>Telefone e WhatsApp</small><a href="tel:+351934296636">934 296 636</a></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><div><small>E-mail</small><a href="mailto:littlelotus.babyspa@gmail.com">littlelotus.babyspa@gmail.com</a></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><small>Morada</small><strong>Rua Estrada Nacional 209, 3780<br>4580-439 Lordelo, Paredes</strong></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg></span><div><small>Instagram</small><a href="https://www.instagram.com/littlelotus.babyspa/" target="_blank" rel="noopener">@littlelotus.babyspa</a></div></li>
+      </ul>
+    </div>
+    <div class="mapcard">
+      <img class="sign" src="assets/logotipo-parede.jpg" width="900" height="536" alt="Logótipo da Little Lotus na parede da clínica" loading="lazy">
+      <p>Estamos em Lordelo, Paredes, na Estrada Nacional 209.</p>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Little+Lotus+Baby+Spa+Rua+Estrada+Nacional+209+3780+4580-439+Lordelo" target="_blank" rel="noopener">Abrir no Google Maps</a>
+    </div>
+  </div>
+</section>
+</main>

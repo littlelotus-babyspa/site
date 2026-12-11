@@ -1,0 +1,122 @@
+# Painel de edição do site da Little Lotus (Sveltia CMS)
+backend:
+  name: github
+  repo: littlelotus-babyspa/site
+  branch: main
+
+site_url: https://babyspa-littlelotus.com
+display_url: https://babyspa-littlelotus.com
+
+media_folder: static/assets/blog
+public_folder: /assets/blog
+
+collections:
+  - name: blog
+    label: Blog
+    label_singular: Artigo
+    description: Artigos do blog. Cada artigo publicado aparece no site 1 a 2 minutos depois de guardar.
+    folder: content/posts
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    identifier_field: titulo
+    summary: "{{titulo}} · {{data}}"
+    slug: "{{titulo}}"
+    sortable_fields: [data, titulo]
+    fields:
+      - name: titulo
+        label: Título
+        widget: string
+        hint: "Inclua, se fizer sentido, o local: por exemplo «Baby spa em Paredes: …»."
+      - name: descricao
+        label: Descrição curta (aparece no Google)
+        widget: text
+        hint: Uma ou duas frases, até cerca de 160 caracteres.
+      - name: data
+        label: Data
+        widget: datetime
+        time_format: false
+        format: YYYY-MM-DD
+      - name: autor
+        label: Autor
+        widget: string
+        default: Equipa Little Lotus
+      - name: imagem
+        label: Imagem de capa (opcional)
+        widget: image
+        required: false
+        hint: Use só fotografias com autorização. Sem pessoas identificáveis sem consentimento.
+      - name: imagem_alt
+        label: Descrição da imagem (para acessibilidade e Google)
+        widget: string
+        required: false
+      - name: rascunho
+        label: Rascunho (não publicar ainda)
+        widget: boolean
+        default: false
+      - name: body
+        label: Texto do artigo
+        widget: markdown
+
+  - name: paginas
+    label: Equipa
+    files:
+      - name: equipa
+        label: Equipa
+        file: content/equipa.json
+        format: json
+        fields:
+          - name: pessoas
+            label: Pessoas da equipa
+            label_singular: Pessoa
+            widget: list
+            required: false
+            summary: "{{fields.nome}} · {{fields.funcao}}"
+            fields:
+              - { name: nome, label: Nome, widget: string }
+              - { name: funcao, label: Função / especialidade, widget: string }
+              - { name: texto, label: Apresentação (2 a 3 frases), widget: text, required: false }
+              - name: formacao
+                label: Mini currículo (formação e experiência)
+                label_singular: Linha
+                widget: list
+                required: false
+                hint: Uma linha por formação ou experiência. Apenas informação verdadeira e confirmada.
+                field: { name: item, label: Linha, widget: string }
+              - { name: cedula, label: Cédula profissional (opcional), widget: string, required: false }
+              - name: foto
+                label: Fotografia (com autorização)
+                widget: image
+                required: false
+                media_folder: /static/assets/equipa
+                public_folder: /assets/equipa
+      - name: galeria
+        label: Galeria «O nosso espaço»
+        file: content/galeria.json
+        format: json
+        fields:
+          - name: fotos
+            label: Fotografias
+            label_singular: Fotografia
+            widget: list
+            required: false
+            summary: "{{fields.legenda}}"
+            fields:
+              - name: imagem
+                label: Fotografia
+                widget: image
+                media_folder: /static/assets/galeria
+                public_folder: /assets/galeria
+                hint: Só fotografias com autorização das pessoas que aparecem (sobretudo crianças).
+              - { name: legenda, label: Legenda (opcional), widget: string, required: false }
+      - name: definicoes
+        label: Definições do site
+        file: content/definicoes.json
+        format: json
+        fields:
+          - name: marcacoes_url
+            label: Ligação dos pedidos de marcação (Apps Script)
+            widget: string
+            required: false
+            hint: Endereço da implementação «Pedidos do site». Vazio = formulário escondido.
