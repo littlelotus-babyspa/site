@@ -77,8 +77,13 @@ def load_json(name, default):
 
 GALERIA = [g for g in load_json("galeria.json", {}).get("fotos", []) if g.get("imagem")]
 DEF = load_json("definicoes.json", {})
+# Página de marcação online da app de gestão (Apps Script). Pode ser mudada em content/definicoes.json.
+MARCAR_URL_PADRAO = "https://script.google.com/macros/s/AKfycbzOr4wdA5RO30nIJNBh_KPyl1uTx75t270FVD07XkZu3Qt7E4YcZiZHZ72twSQC_kwf/exec"
+MARCAR_URL = str(DEF.get("marcar_online_url", MARCAR_URL_PADRAO) or "").strip()
+MARCAR = "/marcar" if MARCAR_URL else WA
 FORM_URL = str(DEF.get("marcacoes_url") or "").strip()
-SHOW_FORM = bool(FORM_URL) or PREVIEW
+# o formulário de pedido só aparece quando não há marcação online
+SHOW_FORM = (bool(FORM_URL) or PREVIEW) and not MARCAR_URL
 SERVICOS = ["Baby spa", "Osteopatia pediátrica", "Consulta de amamentação", "Danças babysling",
             "Terapia ocupacional", "Babysitting", "Massagem", "Osteopatia (adultos)",
             "Depilação a laser", "Voucher de oferta", "Outro / ainda não sei"]
@@ -123,10 +128,10 @@ def header(home):
     return f"""<header class="top">
   <div class="wrap">
     <a class="brand" href="/" aria-label="Little Lotus — início"><img src="/assets/logo-wide.jpg" alt="Little Lotus, Baby Spa &amp; Cuidados Integrativos" width="421" height="215"></a>
-    <a class="btn call" href="{WA}" target="_blank" rel="noopener">Marcar</a>
+    <a class="btn call" href="{MARCAR}"{'' if MARCAR_URL else ' target="_blank" rel="noopener"'}>{'Marcar online' if MARCAR_URL else 'Marcar'}</a>
     <nav class="nav" aria-label="Principal">
       {nav}
-      <a class="btn" href="{WA}" target="_blank" rel="noopener">Marcar</a>
+      <a class="btn" href="{MARCAR}"{'' if MARCAR_URL else ' target="_blank" rel="noopener"'}>{'Marcar online' if MARCAR_URL else 'Marcar'}</a>
     </nav>
   </div>
 </header>
@@ -321,6 +326,14 @@ def build_home():
     main = (ROOT / "src" / "home-main.html").read_text("utf-8")
     main = main.replace("<!--TEAM-->", team_section()).replace("<!--BLOG-->", blog_teaser())
     main = main.replace("<!--GALERIA-->", galeria_section()).replace("<!--FORM-->", form_section())
+    if MARCAR_URL:
+        main = main.replace('<a class="btn" href="https://wa.me/351934296636?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20uma%20marca%C3%A7%C3%A3o." target="_blank" rel="noopener">Marcar pelo WhatsApp</a>\n        <a class="btn ghost" href="#servicos">Ver serviços</a>',
+            '<a class="btn" href="/marcar">Marcar online</a>\n        <a class="btn ghost" href="https://wa.me/351934296636?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20uma%20marca%C3%A7%C3%A3o." target="_blank" rel="noopener">Marcar pelo WhatsApp</a>')
+        main = main.replace('<a class="btn" href="https://wa.me/351934296636?text=Ol%C3%A1!%20Gostaria%20de%20marcar%20uma%20sess%C3%A3o%20de%20baby%20spa." target="_blank" rel="noopener">Marcar baby spa</a>',
+            '<a class="btn" href="/marcar">Marcar baby spa online</a>')
+        main = main.replace("<li><b>Contacte-nos</b><span>Por WhatsApp, telefone ou e-mail, com o serviço e a data que prefere.</span></li>",
+            '<li><b>Escolha o dia e a hora</b><span>Em <a href="/marcar">Marcar online</a>, ou por WhatsApp, telefone ou e-mail.</span></li>')
+        main = main.replace("</ol>\n    <details", '</ol>\n    <p style="margin-top:32px"><a class="btn" href="/marcar">Marcar online</a></p>\n    <details', 1)
     if SHOW_FORM:
         main = main.replace("Por WhatsApp, telefone ou e-mail, com o serviço e a data que prefere.",
                             "Por WhatsApp, telefone, e-mail ou pelo pedido de marcação abaixo, com o serviço e os horários que prefere.")
@@ -378,7 +391,7 @@ def build_post(p, others):
       {f'<img class="cover" src="{esc(p["imagem"])}" alt="{esc(p.get("imagem_alt") or p["titulo"])}">' if p.get("imagem") else ""}
       <div class="prose">{p['html']}</div>
       <aside class="cta"><div><h2>Quer marcar?</h2><p>Atendimento por marcação, em Lordelo, Paredes.</p></div>
-        <a class="btn" href="{WA}" target="_blank" rel="noopener">Marcar pelo WhatsApp</a></aside>
+        <a class="btn" href="{MARCAR}"{'' if MARCAR_URL else ' target="_blank" rel="noopener"'}>{'Marcar online' if MARCAR_URL else 'Marcar pelo WhatsApp'}</a></aside>
     </article>
   </div>
 </main>
@@ -416,6 +429,8 @@ def build_feeds():
         sm.append(f"  <url><loc>{SITE}{u}</loc>" + (f"<lastmod>{d.isoformat()}</lastmod>" if d else "") + "</url>")
     sm.append("</urlset>")
     (DIST / "sitemap.xml").write_text("\n".join(sm) + "\n", "utf-8")
+    if MARCAR_URL:
+        (DIST / "_redirects").write_text(f"/marcar {MARCAR_URL} 302\n/marcar/ {MARCAR_URL} 302\n", "utf-8")
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /admin/\nSitemap: {SITE}/sitemap.xml\n", "utf-8")
     items = "".join(f"""<item><title>{esc(p['titulo'])}</title><link>{SITE}/blog/{p['slug']}/</link><guid>{SITE}/blog/{p['slug']}/</guid><pubDate>{p['data'].strftime('%a, %d %b %Y')} 09:00:00 +0000</pubDate><description>{esc(p['descricao'])}</description></item>""" for p in POSTS)
     (DIST / "blog" / "feed.xml").write_text(f"""<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Blog Little Lotus</title><link>{SITE}/blog/</link><description>Artigos da Little Lotus</description><language>pt-PT</language>{items}</channel></rss>""", "utf-8")
