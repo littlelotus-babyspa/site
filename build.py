@@ -181,7 +181,8 @@ def team_section():
     if not TEAM: return ""
     cards = []
     for t in TEAM:
-        ini = "".join(w[0] for w in t["nome"].split()[:2]).upper()
+        pal = [w for w in t["nome"].split() if not w.endswith(".")] or t["nome"].split()
+        ini = "".join(w[0] for w in (pal[:1] + pal[-1:] if len(pal) > 1 else pal)).upper()
         foto = str(t.get("foto") or "")
         src = foto if foto.startswith("/") else f"/assets/equipa/{foto}"
         ph = (f'<img src="{esc(src)}" alt="{esc(t["nome"])}" loading="lazy">'
@@ -421,7 +422,7 @@ def build_blog_index():
              "/blog/", ld) + header(False) + body + FOOTER, "utf-8")
 
 def build_feeds():
-    urls = [("/", None), ("/blog/", POSTS[0]["data"] if POSTS else None)] + \
+    urls = [("/", None), ("/marcar/", None), ("/blog/", POSTS[0]["data"] if POSTS else None)] + \
            [(f"/blog/{p['slug']}/", p["data"]) for p in POSTS]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -429,8 +430,7 @@ def build_feeds():
         sm.append(f"  <url><loc>{SITE}{u}</loc>" + (f"<lastmod>{d.isoformat()}</lastmod>" if d else "") + "</url>")
     sm.append("</urlset>")
     (DIST / "sitemap.xml").write_text("\n".join(sm) + "\n", "utf-8")
-    if MARCAR_URL:
-        (DIST / "_redirects").write_text(f"/marcar {MARCAR_URL} 302\n/marcar/ {MARCAR_URL} 302\n", "utf-8")
+    # A marcação online está em /marcar/ (static/marcar/index.html), dentro do site.
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /admin/\nSitemap: {SITE}/sitemap.xml\n", "utf-8")
     items = "".join(f"""<item><title>{esc(p['titulo'])}</title><link>{SITE}/blog/{p['slug']}/</link><guid>{SITE}/blog/{p['slug']}/</guid><pubDate>{p['data'].strftime('%a, %d %b %Y')} 09:00:00 +0000</pubDate><description>{esc(p['descricao'])}</description></item>""" for p in POSTS)
     (DIST / "blog" / "feed.xml").write_text(f"""<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Blog Little Lotus</title><link>{SITE}/blog/</link><description>Artigos da Little Lotus</description><language>pt-PT</language>{items}</channel></rss>""", "utf-8")
