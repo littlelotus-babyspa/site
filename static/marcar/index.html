@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marcação online · Little Lotus</title>
+<meta name="description" content="Marque online na Little Lotus, em Lordelo, Paredes: escolha o serviço, o dia e a hora.">
+<link rel="canonical" href="https://babyspa-littlelotus.com/marcar/">
+<link rel="icon" href="/assets/logo.jpg">
+<style>
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#2F5D62;background:#fff}
+  .ll-load{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px}
+  .ll-load img{width:180px;height:auto}
+  .ll-load p{margin:0;font-size:16px}
+  .ll-load a{color:#2F5D62}
+</style>
+</head>
+<body>
+<div class="ll-load" id="ll-load">
+  <img src="/assets/logo.jpg" alt="Little Lotus">
+  <p>A abrir a marcação online…</p>
+</div>
+<script>
+(function () {
+  // Página de marcações da app de gestão, servida dentro do site.
+  // Os pedidos vão diretamente ao projeto "Little Lotus — Marcações online" (Apps Script),
+  // sem iniciar sessão Google (evita o erro de quem tem várias contas Google abertas).
+  var API = "https://script.google.com/macros/s/AKfycbzOr4wdA5RO30nIJNBh_KPyl1uTx75t270FVD07XkZu3Qt7E4YcZiZHZ72twSQC_kwf/exec";
+  var WA = "https://wa.me/351934296636?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20uma%20marca%C3%A7%C3%A3o.";
+
+  function erro() {
+    document.getElementById("ll-load").innerHTML =
+      '<img src="/assets/logo.jpg" alt="Little Lotus">' +
+      '<p>Não foi possível abrir a marcação online neste momento.</p>' +
+      '<p><a href="">Tentar de novo</a> · <a href="' + WA + '">Marcar pelo WhatsApp</a> · <a href="tel:+351934296636">934 296 636</a></p>';
+  }
+
+  // Substitui google.script.run: a página chama marcacaoOnline(acao, dados).
+  function runner(ok, falha) {
+    return {
+      withSuccessHandler: function (f) { return runner(f, falha); },
+      withFailureHandler: function (f) { return runner(ok, f); },
+      marcacaoOnline: function (acao, dados) {
+        fetch(API, { method: "POST", credentials: "omit", body: JSON.stringify({ acao: acao, dados: dados || {} }) })
+          .then(function (r) { return r.json(); })
+          .then(function (r) { if (ok) ok(r); })
+          .catch(function (e) { if (falha) falha(new Error("Sem ligação ao servidor. Tente de novo.")); });
+      }
+    };
+  }
+  var SHIM = "<script>window.google={script:{run:window.__llRun}};<\/script>";
+
+  var q = new URLSearchParams(location.search);
+  var url = API + "?api=pagina";
+  ["m", "t"].forEach(function (k) { if (q.get(k)) url += "&" + k + "=" + encodeURIComponent(q.get(k)); });
+
+  fetch(url, { credentials: "omit" })
+    .then(function (r) { return r.json(); })
+    .then(function (r) {
+      if (!r || !r.ok || !r.html) throw new Error((r && r.erro) || "sem página");
+      window.__llRun = runner(null, null);
+      var extra = SHIM +
+        '<link rel="icon" href="/assets/logo.jpg">' +
+        '<meta name="viewport" content="width=device-width, initial-scale=1">';
+      var html = r.html;
+      html = /<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, function (m) { return m + extra; }) : extra + html;
+      document.open();
+      document.write(html);
+      document.close();
+      document.title = "Marcação online · Little Lotus";
+    })
+    .catch(erro);
+})();
+</script>
+</body>
+</html>
