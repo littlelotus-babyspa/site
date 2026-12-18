@@ -48,6 +48,27 @@
         "Curso Avançado em Inovação Tecnológica em Saúde: Novas Abordagens para a Perturbação do Espectro do Autismo (PEA) — Escola Superior de Saúde do Politécnico do Porto"
       ],
       "cedula": ""
+    },
+    {
+      "nome": "Joana Machado",
+      "funcao": "Consulta de amamentação",
+      "texto": "Enfermeira, acompanha mães e bebés na consulta de amamentação.",
+      "formacao": [],
+      "cedula": ""
+    },
+    {
+      "nome": "Diana Mota",
+      "funcao": "Baby Slingdance",
+      "texto": "Enfermeira, orienta as aulas de Baby Slingdance.",
+      "formacao": [],
+      "cedula": ""
+    },
+    {
+      "nome": "André Carvalho",
+      "funcao": "Massagem",
+      "texto": "Acompanha os adultos nas sessões de massagem.",
+      "formacao": [],
+      "cedula": ""
     }
   ]
 }
