@@ -164,7 +164,7 @@ def jsonld(obj):
 
 # ---------- secções da página inicial ----------
 TEAM_CSS = """<style>
-.team .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:28px;margin-top:40px}
+.team .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:22px;margin-top:40px}
 .person{background:var(--soft);border-radius:28px;padding:28px;text-align:center}
 .person .ph{width:150px;height:150px;margin:0 auto 18px;border-radius:50%;background:var(--mist);border:6px solid #fff;box-shadow:0 0 0 2px var(--sky);overflow:hidden;display:grid;place-items:center;color:var(--pet);font-size:44px;font-weight:700}
 .person .ph img{width:100%;height:100%;object-fit:cover}
