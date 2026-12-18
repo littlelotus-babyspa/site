@@ -91,7 +91,7 @@ SERVICOS = ["Baby spa", "Osteopatia pediátrica", "Consulta de amamentação", "
 TEAM, POSTS = load_team(), load_posts()
 
 # ---------- partes comuns ----------
-def head(title, desc, url, extra="", og_type="website", image="/assets/sala-baby-spa.jpg"):
+def head(title, desc, url, extra="", og_type="website", image="/assets/galeria/banheira-baby-spa-logotipo.jpg"):
     return f"""<!DOCTYPE html>
 <html lang="pt-PT">
 <head>
@@ -151,7 +151,7 @@ FOOTER = """<footer class="foot">
 
 BUSINESS = {"@type": "HealthAndBeautyBusiness", "@id": f"{SITE}/#negocio",
             "name": "Little Lotus — Baby Spa & Cuidados Integrativos", "url": f"{SITE}/",
-            "image": f"{SITE}/assets/sala-baby-spa.jpg", "logo": f"{SITE}/assets/logo.jpg",
+            "image": f"{SITE}/assets/galeria/banheira-baby-spa-logotipo.jpg", "logo": f"{SITE}/assets/logo.jpg",
             "telephone": "+351934296636",
             "address": {"@type": "PostalAddress", "streetAddress": "Rua Estrada Nacional 209, 3780",
                         "postalCode": "4580-439", "addressLocality": "Lordelo",
@@ -369,7 +369,7 @@ def build_post(p, others):
         {"@type": "BlogPosting", "headline": p["titulo"], "description": p["descricao"],
          "datePublished": p["data"].isoformat(), "dateModified": p.get("atualizado", p["data"].isoformat()),
          "inLanguage": "pt-PT", "mainEntityOfPage": f"{SITE}{url}",
-         "image": f"{SITE}{p.get('imagem') or '/assets/sala-baby-spa.jpg'}",
+         "image": f"{SITE}{p.get('imagem') or '/assets/galeria/banheira-baby-spa-logotipo.jpg'}",
          "author": {"@type": "Organization", "name": p.get("autor", "Equipa Little Lotus")},
          "publisher": {"@id": f"{SITE}/#negocio"}},
         BUSINESS,
@@ -400,7 +400,7 @@ def build_post(p, others):
 """
     out = DIST / "blog" / p["slug"]; out.mkdir(parents=True, exist_ok=True)
     (out / "index.html").write_text(
-        head(f"{p['titulo']} · Little Lotus", p["descricao"], url, ld, "article", p.get("imagem") or "/assets/sala-baby-spa.jpg") + header(False) + body + FOOTER, "utf-8")
+        head(f"{p['titulo']} · Little Lotus", p["descricao"], url, ld, "article", p.get("imagem") or "/assets/galeria/banheira-baby-spa-logotipo.jpg") + header(False) + body + FOOTER, "utf-8")
 
 def build_blog_index():
     lst = "".join(post_card(p) for p in POSTS) or '<p class="empty">Em breve, os primeiros artigos.</p>'
