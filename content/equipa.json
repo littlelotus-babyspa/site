@@ -69,6 +69,17 @@
       "texto": "Acompanha os adultos nas sessões de massagem.",
       "formacao": [],
       "cedula": ""
+    },
+    {
+      "nome": "Cristina",
+      "funcao": "Depilação a laser",
+      "texto": "Mais de 30 anos de formação e experiência em estética avançada, depilação a laser e tratamentos de rosto.",
+      "formacao": [
+        "Formação em estética avançada",
+        "Formação em depilação a laser",
+        "Formação em tratamentos de rosto"
+      ],
+      "cedula": ""
     }
   ]
 }
