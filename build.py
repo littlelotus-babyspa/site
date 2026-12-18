@@ -164,7 +164,19 @@ def jsonld(obj):
 
 # ---------- secções da página inicial ----------
 TEAM_CSS = """<style>
-.team .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:22px;margin-top:40px}
+.team .car{position:relative;margin-top:40px}
+.team .grid{display:flex;align-items:flex-start;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.team .grid::-webkit-scrollbar{display:none}
+.team .grid:focus-visible{outline:3px solid var(--sky);outline-offset:4px;border-radius:28px}
+.team .person{flex:0 0 calc((100% - 66px)/4);scroll-snap-align:start}
+@media(max-width:1000px){.team .person{flex-basis:calc((100% - 22px)/2)}}
+@media(max-width:600px){.team .person{flex-basis:86%}}
+.team .nav{position:absolute;top:96px;z-index:2;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:var(--pet);box-shadow:0 6px 18px -6px rgba(22,63,66,.45),0 0 0 1px var(--mist);display:grid;place-items:center;cursor:pointer;transition:opacity .2s}
+.team .nav svg{width:22px;height:22px}
+.team .nav:hover{background:var(--pet);color:#fff}
+.team .nav:disabled{opacity:0;pointer-events:none}
+.team .prev{left:-23px}.team .next{right:-23px}
+@media(max-width:760px){.team .prev{left:-6px}.team .next{right:-6px}}
 .person{background:var(--soft);border-radius:28px;padding:28px;text-align:center}
 .person .ph{width:150px;height:150px;margin:0 auto 18px;border-radius:50%;background:var(--mist);border:6px solid #fff;box-shadow:0 0 0 2px var(--sky);overflow:hidden;display:grid;place-items:center;color:var(--pet);font-size:44px;font-weight:700}
 .person .ph img{width:100%;height:100%;object-fit:cover}
@@ -174,6 +186,10 @@ TEAM_CSS = """<style>
 .person .cv{list-style:none;margin:14px 0 0;padding:14px 0 0;border-top:1px solid var(--mist);font-size:14px;color:var(--ink);display:grid;gap:6px;text-align:left}
 .person .cv li{padding-left:18px;position:relative}.person .cv li::before{content:"";position:absolute;left:2px;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--sky)}
 .person .ced{margin-top:10px;font-size:13px}
+.person .mais summary{cursor:pointer;margin-top:10px;font-size:14px;font-weight:600;color:var(--pet);list-style:none;text-align:left;padding-left:18px}
+.person .mais summary::-webkit-details-marker{display:none}
+.person .mais summary::after{content:" +"}.person .mais[open] summary::after{content:" −"}
+.person .mais .cv{border-top:0;padding-top:6px;margin-top:4px}
 .person .tag{display:inline-block;margin-top:14px;font-size:13px;color:var(--muted);background:#fff;border-radius:99px;padding:4px 12px}
 </style>"""
 
@@ -191,7 +207,13 @@ def team_section():
         form = t.get("formacao") or []
         if isinstance(form, str): form = [x.strip() for x in form.split("\n") if x.strip()]
         form = [x.get("item", "") if isinstance(x, dict) else str(x) for x in form]
-        cv = ("<ul class=\"cv\">" + "".join(f"<li>{esc(x)}</li>" for x in form if x) + "</ul>") if form else ""
+        form = [x for x in form if x]
+        li = lambda xs: "".join(f"<li>{esc(x)}</li>" for x in xs)
+        if len(form) > 4:
+            cv = (f'<ul class="cv">{li(form[:4])}</ul><details class="mais"><summary>Ver toda a formação</summary>'
+                  f'<ul class="cv">{li(form[4:])}</ul></details>')
+        else:
+            cv = f'<ul class="cv">{li(form)}</ul>' if form else ""
         ced = f'<p class="ced">{esc(t["cedula"])}</p>' if t.get("cedula") else ""
         cards.append(f"""<article class="person"><div class="ph">{ph}</div><h3>{esc(t["nome"])}</h3>
         <p class="role">{esc(t["funcao"])}</p><p>{esc(t.get("texto",""))}</p>{cv}{ced}{tag}</article>""")
@@ -199,12 +221,21 @@ def team_section():
 <section class="band team" id="equipa" aria-labelledby="t-team">
   <div class="wrap">
     <h2 id="t-team">A equipa</h2>
-    <p class="lead" style="margin-top:14px">As profissionais que acompanham cada bebé, cada família e cada adulto que nos visita.</p>
-    <div class="grid">
+    <p class="lead" style="margin-top:14px">Os profissionais que acompanham cada bebé, cada família e cada adulto que nos visita.</p>
+    <div class="car">
+      <button class="nav prev" type="button" aria-label="Ver anteriores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="grid" tabindex="0" role="region" aria-label="Equipa (deslize para ver mais)">
       {"".join(cards)}
+      </div>
+      <button class="nav next" type="button" aria-label="Ver seguintes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
   </div>
 </section>
+<script>(function(){{var g=document.querySelector('.team .grid'),p=document.querySelector('.team .prev'),n=document.querySelector('.team .next');if(!g)return;
+function st(){{p.disabled=g.scrollLeft<=4;n.disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-4;}}
+function go(d){{var c=g.querySelector('.person');g.scrollBy({{left:d*(c.offsetWidth+22),behavior:'smooth'}});}}
+p.addEventListener('click',function(){{go(-1);}});n.addEventListener('click',function(){{go(1);}});
+g.addEventListener('scroll',st,{{passive:true}});window.addEventListener('resize',st);st();}})();</script>
 """
 
 GAL_CSS = """<style>
