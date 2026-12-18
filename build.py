@@ -168,25 +168,26 @@ TEAM_CSS = """<style>
 .team .grid{display:flex;align-items:flex-start;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .team .grid::-webkit-scrollbar{display:none}
 .team .grid:focus-visible{outline:3px solid var(--sky);outline-offset:4px;border-radius:28px}
-.team .person{flex:0 0 calc((100% - 66px)/4);scroll-snap-align:start}
-@media(max-width:1000px){.team .person{flex-basis:calc((100% - 22px)/2)}}
+.team .person{flex:0 0 calc((100% - 22px)/2);scroll-snap-align:start}
+@media(max-width:900px){.team .person{flex-basis:88%}}
 @media(max-width:600px){.team .person{flex-basis:86%}}
-.team .nav{position:absolute;top:96px;z-index:2;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:var(--pet);box-shadow:0 6px 18px -6px rgba(22,63,66,.45),0 0 0 1px var(--mist);display:grid;place-items:center;cursor:pointer;transition:opacity .2s}
+.team .nav{position:absolute;top:60px;z-index:2;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:var(--pet);box-shadow:0 6px 18px -6px rgba(22,63,66,.45),0 0 0 1px var(--mist);display:grid;place-items:center;cursor:pointer;transition:opacity .2s}
 .team .nav svg{width:22px;height:22px}
 .team .nav:hover{background:var(--pet);color:#fff}
 .team .nav:disabled{opacity:0;pointer-events:none}
 .team .prev{left:-23px}.team .next{right:-23px}
 @media(max-width:760px){.team .prev{left:-6px}.team .next{right:-6px}}
-.person{background:var(--soft);border-radius:28px;padding:28px;text-align:center}
-.person .ph{width:150px;height:150px;margin:0 auto 18px;border-radius:50%;background:var(--mist);border:6px solid #fff;box-shadow:0 0 0 2px var(--sky);overflow:hidden;display:grid;place-items:center;color:var(--pet);font-size:44px;font-weight:700}
+.person{background:var(--soft);border-radius:28px;padding:26px 28px;display:grid;grid-template-columns:104px 1fr;gap:22px;align-items:start;text-align:left}
+.person .ph{width:104px;height:104px;border-radius:50%;background:var(--mist);border:5px solid #fff;box-shadow:0 0 0 2px var(--sky);overflow:hidden;display:grid;place-items:center;color:var(--pet);font-size:32px;font-weight:700}
 .person .ph img{width:100%;height:100%;object-fit:cover}
-.person h3{font-size:21px}
-.person .role{color:var(--pet);font-weight:600;font-size:15px;margin:6px 0 12px}
+.person h3{font-size:20px}
+.person .role{color:var(--pet);font-weight:600;font-size:15px;margin:4px 0 10px}
 .person p{color:var(--muted);font-size:15px}
-.person .cv{list-style:none;margin:14px 0 0;padding:14px 0 0;border-top:1px solid var(--mist);font-size:14px;color:var(--ink);display:grid;gap:6px;text-align:left}
+.person .cv{list-style:none;margin:12px 0 0;padding:12px 0 0;border-top:1px solid var(--mist);font-size:14px;color:var(--ink);display:grid;gap:5px}
 .person .cv li{padding-left:18px;position:relative}.person .cv li::before{content:"";position:absolute;left:2px;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--sky)}
+@media(max-width:600px){.person{grid-template-columns:1fr;gap:14px;padding:22px}.person .ph{width:84px;height:84px;font-size:26px}}
 .person .ced{margin-top:10px;font-size:13px}
-.person .mais summary{cursor:pointer;margin-top:10px;font-size:14px;font-weight:600;color:var(--pet);list-style:none;text-align:left;padding-left:18px}
+.person .mais summary{cursor:pointer;margin-top:8px;font-size:14px;font-weight:600;color:var(--pet);list-style:none;padding-left:18px}
 .person .mais summary::-webkit-details-marker{display:none}
 .person .mais summary::after{content:" +"}.person .mais[open] summary::after{content:" −"}
 .person .mais .cv{border-top:0;padding-top:6px;margin-top:4px}
@@ -209,14 +210,14 @@ def team_section():
         form = [x.get("item", "") if isinstance(x, dict) else str(x) for x in form]
         form = [x for x in form if x]
         li = lambda xs: "".join(f"<li>{esc(x)}</li>" for x in xs)
-        if len(form) > 4:
-            cv = (f'<ul class="cv">{li(form[:4])}</ul><details class="mais"><summary>Ver toda a formação</summary>'
-                  f'<ul class="cv">{li(form[4:])}</ul></details>')
+        if len(form) > 3:
+            cv = (f'<ul class="cv">{li(form[:3])}</ul><details class="mais"><summary>Ver toda a formação</summary>'
+                  f'<ul class="cv">{li(form[3:])}</ul></details>')
         else:
             cv = f'<ul class="cv">{li(form)}</ul>' if form else ""
         ced = f'<p class="ced">{esc(t["cedula"])}</p>' if t.get("cedula") else ""
-        cards.append(f"""<article class="person"><div class="ph">{ph}</div><h3>{esc(t["nome"])}</h3>
-        <p class="role">{esc(t["funcao"])}</p><p>{esc(t.get("texto",""))}</p>{cv}{ced}{tag}</article>""")
+        cards.append(f"""<article class="person"><div class="ph">{ph}</div><div class="txt"><h3>{esc(t["nome"])}</h3>
+        <p class="role">{esc(t["funcao"])}</p><p>{esc(t.get("texto",""))}</p>{cv}{ced}{tag}</div></article>""")
     return f"""{TEAM_CSS}
 <section class="band team" id="equipa" aria-labelledby="t-team">
   <div class="wrap">
