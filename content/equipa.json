@@ -1,13 +1,51 @@
 {
   "pessoas": [
     {
-      "nome": "Dra. Joana Nogueira",
+      "nome": "Sara Oliveira",
+      "funcao": "Fundadora · Baby spa e massagem",
+      "texto": "Fundadora da Little Lotus e mãe de dois. Acompanha os bebés no baby spa e na massagem infantil, e os adultos na massagem, juntando a formação científica à experiência como formadora em saúde.",
+      "formacao": [
+        "Licenciatura em Biologia — Faculdade de Ciências da Universidade do Porto (C‑4278G)",
+        "Mestrado em Medicina Legal — ICBAS, Universidade do Porto",
+        "Pós-graduação em Bioquímica Clínica e Metabólica",
+        "Instrutora de Massagem Infantil — IAIM (International Association of Infant Massage)",
+        "Formação em terapia manual para adultos e pediátrica",
+        "Formação em primeiros socorros pediátricos",
+        "Formação em integração sensorial e Snoezelen",
+        "Formação em gestão clínica",
+        "Investigadora e formadora em saúde"
+      ],
+      "cedula": ""
+    },
+    {
+      "nome": "Joana Nogueira",
       "funcao": "Osteopatia para adultos",
       "texto": "«Primeiro ouvir, depois cuidar.» É assim que a Joana acompanha cada pessoa: com tempo para conhecer a sua história e as suas necessidades antes de cada tratamento.",
       "formacao": [
         "Licenciatura em Osteopatia — Escola Superior de Saúde do Porto"
       ],
-      "cedula": "Cédula profissional C-0032723"
+      "cedula": "Cédula profissional C‑0032723"
+    },
+    {
+      "nome": "Maria Inês",
+      "funcao": "Osteopatia pediátrica",
+      "texto": "Osteopata com formação em pediatria, acompanha bebés e crianças nas consultas de osteopatia pediátrica.",
+      "formacao": [
+        "Licenciatura em Osteopatia — Escola Superior de Saúde do Porto",
+        "Formação em osteopatia pediátrica"
+      ],
+      "cedula": ""
+    },
+    {
+      "nome": "Maria Oliveira",
+      "funcao": "Terapia ocupacional",
+      "texto": "Terapeuta ocupacional, com formação avançada em novas abordagens para a Perturbação do Espectro do Autismo.",
+      "formacao": [
+        "Licenciatura em Terapia Ocupacional — Escola Superior de Saúde do Porto",
+        "Mestrado em Educação para a Saúde — Faculdade de Medicina da Universidade do Porto",
+        "Curso Avançado em Inovação Tecnológica em Saúde: Novas Abordagens para a Perturbação do Espectro do Autismo (PEA) — Escola Superior de Saúde do Politécnico do Porto"
+      ],
+      "cedula": ""
     }
   ]
 }
