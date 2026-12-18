@@ -1,1 +1,28 @@
-{"fotos": []}
+{
+  "fotos": [
+    {
+      "imagem": "/assets/galeria/banheira-baby-spa-logotipo.jpg",
+      "legenda": "Banheira de hidroterapia do baby spa"
+    },
+    {
+      "imagem": "/assets/galeria/sala-baby-spa-banheiras.jpg",
+      "legenda": "Sala de baby spa"
+    },
+    {
+      "imagem": "/assets/galeria/banheira-hidroterapia-brinquedos.jpg",
+      "legenda": "Brinquedos de banho para cada sessão"
+    },
+    {
+      "imagem": "/assets/galeria/zona-brincar.jpg",
+      "legenda": "Zona de brincar"
+    },
+    {
+      "imagem": "/assets/galeria/arco-iris-madeira.jpg",
+      "legenda": "Materiais em madeira"
+    },
+    {
+      "imagem": "/assets/galeria/sala-massagem-toalhas.jpg",
+      "legenda": "Sala de tratamentos para adultos"
+    }
+  ]
+}
