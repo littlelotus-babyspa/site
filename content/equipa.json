@@ -21,9 +21,14 @@
     },
     {
       "nome": "André Carvalho",
-      "funcao": "Massagem",
-      "texto": "Acompanha os adultos nas sessões de massagem.",
-      "formacao": [],
+      "funcao": "Massoterapia",
+      "texto": "Massoterapeuta, acompanha os adultos nas sessões de massagem terapêutica, desportiva e de relaxamento.",
+      "formacao": [
+        "Curso de Massagem Terapêutica",
+        "Curso de Massagem Desportiva",
+        "Curso de Massagem de Relaxamento",
+        "Formação em Moxabustão e Ventosoterapia"
+      ],
       "cedula": ""
     },
     {
@@ -47,8 +52,12 @@
     {
       "nome": "Joana Machado",
       "funcao": "Consulta de amamentação",
-      "texto": "Enfermeira, acompanha mães e bebés na consulta de amamentação.",
-      "formacao": [],
+      "texto": "Enfermeira especialista em Saúde Materna e Obstétrica, acompanha mães e bebés na consulta de amamentação. Exerce também funções em contexto hospitalar, na área da Obstetrícia.",
+      "formacao": [
+        "Enfermeira Especialista em Saúde Materna e Obstétrica",
+        "Consultora Internacional Certificada em Lactação — IBCLC (International Board Certified Lactation Consultant)",
+        "Instrutora de Massagem Infantil"
+      ],
       "cedula": ""
     },
     {
