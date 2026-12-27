@@ -29,7 +29,7 @@ A experiência baby spa da Little Lotus tem dois momentos.
 
 ## Quanto custa
 
-A sessão de baby spa tem o valor de **55 €** e requer sempre agendamento prévio.
+A sessão de baby spa tem o valor de **60 €** e requer sempre agendamento prévio.
 
 ## Como marcar
 
